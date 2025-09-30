@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Cordy Event Finder",
+  "version": "1.0.0",
+  "description": "Find and submit youth opportunities to Cordy",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs",
+    "scripting",
+       "cookies"
+  ],
+ 
+  "host_permissions": [
+    "https://app.cordy.sg/*",
+    "https://*/*"
+  ],
+  "icons": {
+    "16": "assets/icons/favicon-16x16.png",
+    "32": "assets/icons/favicon-32x32.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/favicon-16x16.png",
+      "32": "assets/icons/favicon-32x32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"]
+    }
+  ]
+}
